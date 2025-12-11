@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameVault - Sklep z Grami i Kluczami</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-gamepad"></i>
+                <h1>GameVault</h1>
+            </div>
+            <div class="nav-menu">
+                <a href="#games" class="nav-link active">Gry</a>
+                <a href="#keys" class="nav-link">Klucze</a>
+                <a href="#categories" class="nav-link">Kategorie</a>
+                <a href="#about" class="nav-link">O nas</a>
+            </div>
+            <div class="nav-icons">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Szukaj gry...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <button class="cart-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Odkryj Nowe Światy</h2>
+            <p>Ogromny wybór gier i kluczy do wszystkich ulubionych tytułów</p>
+            <button class="btn btn-primary" onclick="document.getElementById('games').scrollIntoView({behavior: 'smooth'})">
+                Przeglądaj Gry
+            </button>
+        </div>
+        <div class="hero-background"></div>
+    </section>
+
+ 
+    <section class="filters-section">
+        <div class="container">
+            <h3>Filtruj Gry</h3>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Wszystkie</button>
+                <button class="filter-btn" data-filter="action">Akcja</button>
+                <button class="filter-btn" data-filter="rpg">RPG</button>
+                <button class="filter-btn" data-filter="strategy">Strategia</button>
+                <button class="filter-btn" data-filter="casual">Casual</button>
+                <button class="filter-btn" data-filter="horror">Horror</button>
+            </div>
+            <div class="sort-options">
+                <select id="sortSelect">
+                    <option value="popular">Najpopularniejsze</option>
+                    <option value="price-low">Cena: od najniższej</option>
+                    <option value="price-high">Cena: od najwyższej</option>
+                    <option value="newest">Najnowsze</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="games" class="games-section">
+        <div class="container">
+            <h2>Nasze Gry</h2>
+            <div class="games-grid" id="gamesGrid">
+               
+            </div>
+        </div>
+    </section>
+
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeCart()">&times;</button>
+            <h2>Twój Koszyk</h2>
+            <div class="cart-items" id="cartItems">
+              
+            </div>
+            <div class="cart-summary">
+                <p class="total">Razem: <span id="totalPrice">0 zł</span></p>
+                <button class="btn btn-primary" onclick="checkout()">Przejdź do Kasy</button>
+                <button class="btn btn-secondary" onclick="closeCart()">Kontynuuj Zakupy</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="modal" id="productModal">
+        <div class="modal-content product-detail">
+            <button class="close-btn" onclick="closeProductModal()">&times;</button>
+            <div class="product-detail-content">
+                <div class="product-image">
+                    <img id="productImage" src="" alt="">
+                </div>
+                <div class="product-info">
+                    <h2 id="productTitle"></h2>
+                    <p class="category" id="productCategory"></p>
+                    <div class="rating">
+                        <span id="productRating"></span>
+                        <span class="rating-count" id="productRatingCount"></span>
+                    </div>
+                    <p class="description" id="productDescription"></p>
+                    <div class="features" id="productFeatures"></div>
+                    <div class="price-section">
+                        <p class="price" id="productPrice"></p>
+                        <button class="btn btn-primary" onclick="addToCartFromModal()">Dodaj do Koszyka</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <section class="promo-banner">
+        <div class="promo-content">
+            <h3>Promocja Świąt!</h3>
+            <p>Aż do 50% rabatu na wybrane gry!</p>
+            <button class="btn btn-secondary">Zobacz Oferty</button>
+        </div>
+    </section>
+
+  
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Szybkie Linki</h4>
+                    <ul>
+                        <li><a href="#games">Gry</a></li>
+                        <li><a href="#keys">Klucze</a></li>
+                        <li><a href="#about">O nas</a></li>
+                        <li><a href="#contact">Kontakt</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Metody Płatności</h4>
+                    <div class="payment-methods">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-paypal"></i>
+                    </div>
+                </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
